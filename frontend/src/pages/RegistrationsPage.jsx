@@ -1,5 +1,5 @@
 import { useCallback,useEffect,useMemo,useState } from 'react'
-import { getRegistrations,getSummary } from '../api/registrationsApi.js'
+import { API_BASE_URL,getRegistrations,getSummary,USING_SAMPLE_DATA } from '../api/registrationsApi.js'
 import useDebounce from '../hooks/useDebounce.js'
 import KpiCards from '../components/KpiCards.jsx'
 import Pagination from '../components/Pagination.jsx'
@@ -9,13 +9,13 @@ import RegistrationTable from '../components/RegistrationTable.jsx'
 export default function RegistrationsPage() {
  const [summary,setSummary]=useState(null),[items,setItems]=useState([]),[total,setTotal]=useState(0)
  const [search,setSearch]=useState(''),[type,setType]=useState('all'),[status,setStatus]=useState('all')
- const [page,setPage]=useState(1),[pageSize,setPageSize]=useState(10),[loading,setLoading]=useState(true),[error,setError]=useState(false)
+ const [page,setPage]=useState(1),[pageSize,setPageSize]=useState(10),[loading,setLoading]=useState(true),[error,setError]=useState(false),[apiConnected,setApiConnected]=useState(false)
  const debouncedSearch=useDebounce(search,400)
  const params=useMemo(()=>({search:debouncedSearch,type,status,page,pageSize}),[debouncedSearch,type,status,page,pageSize])
- const load=useCallback(async()=>{setLoading(true);setError(false);try{const [s,r]=await Promise.all([getSummary(),getRegistrations(params)]);setSummary(s);setItems(r.items);setTotal(r.total)}catch{setError(true)}finally{setLoading(false)}},[params])
+ const load=useCallback(async()=>{setLoading(true);setError(false);try{const [s,r]=await Promise.all([getSummary(),getRegistrations(params)]);setSummary(s);setItems(r.items);setTotal(r.total);setApiConnected(!USING_SAMPLE_DATA)}catch{setError(true);setApiConnected(false)}finally{setLoading(false)}},[params])
  useEffect(()=>{
   let current=true
-  Promise.all([getSummary(),getRegistrations(params)]).then(([s,r])=>{if(!current)return;setSummary(s);setItems(r.items);setTotal(r.total);setError(false)}).catch(()=>{if(current)setError(true)}).finally(()=>{if(current)setLoading(false)})
+  Promise.all([getSummary(),getRegistrations(params)]).then(([s,r])=>{if(!current)return;setSummary(s);setItems(r.items);setTotal(r.total);setError(false);setApiConnected(!USING_SAMPLE_DATA)}).catch(()=>{if(current){setError(true);setApiConnected(false)}}).finally(()=>{if(current)setLoading(false)})
   return ()=>{current=false}
  },[params])
  const clear=()=>{setSearch('');setType('all');setStatus('all');setPage(1)}
@@ -26,6 +26,6 @@ export default function RegistrationsPage() {
    <RegistrationFilters {...{search,type,status}} onSearch={v=>{setSearch(v);setPage(1)}} onType={v=>{setType(v);setPage(1)}} onStatus={v=>{setStatus(v);setPage(1)}} onClear={clear}/>
    {error?<div className="state-box"><span className="state-alert">!</span><h3>Couldn’t load registrations</h3><p>We could not load registration data. Please try again.</p><button className="retry-button" onClick={load}>Try again</button></div>:loading&&items.length===0?<div className="state-box"><span className="spinner"/><h3>Loading registrations</h3><p>Getting participant details…</p></div>:<><RegistrationTable registrations={items} loading={loading}/><Pagination {...{page,pageSize,total}} onPageChange={setPage} onPageSizeChange={v=>{setPageSize(v);setPage(1)}}/></>}
   </section>
-  <p className="data-note">Sample registration data · Backend API connection pending endpoint confirmation</p>
+  <p className="data-note">{USING_SAMPLE_DATA?'Showing sample registration data':apiConnected?`API Connected · ${API_BASE_URL}`:'Connecting to registration API…'}</p>
  </main>
 }

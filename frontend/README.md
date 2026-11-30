@@ -1,6 +1,6 @@
 # Car Show 2027 Registration Dashboard
 
-Administration dashboard for AutoVista Events at Sorsogon City Coliseum. The dashboard currently runs on sample data while the backend API contract and port are confirmed.
+Administration dashboard for AutoVista Events at Sorsogon City Coliseum. The dashboard uses the .NET registration API by default; local sample data can be enabled for offline development.
 
 ## Run locally
 
@@ -29,12 +29,14 @@ Sample records and local filter/pagination functions live in `src/api/sample-dat
 
 ## Backend API preparation
 
-The expected endpoints supplied for this project are:
+The frontend calls these confirmed endpoints:
 
 - `GET /api/registrations`
 - `GET /api/registrations/summary`
 
-Set `VITE_API_BASE_URL` using `.env.example` as a reference. The example uses `http://localhost:5205`; confirm the actual port and response shapes with the backend developer before connecting. The app continues to use sample data today. No live API request has been implemented or verified.
+Set `VITE_API_BASE_URL` using `.env.example` as a reference. The API was tested at `http://localhost:5205` against the registration backend on `origin/backend`; it returned paged registration data and summary totals, and allowed the Vite dev-server origin through CORS. The app displays “API Connected” only after both API requests succeed.
+
+Set `VITE_USE_SAMPLE_DATA=true` to use local fixtures instead. Otherwise, API errors are surfaced with a retry action rather than silently replacing live data with fixtures.
 
 ## Source layout
 
