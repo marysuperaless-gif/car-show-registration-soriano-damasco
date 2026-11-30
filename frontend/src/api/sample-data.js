@@ -2,7 +2,7 @@ const rows = [
 ['Miguel Santos','0917 482 1930','miguel.santos@email.com','Sorsogon City','Toyota Supra','ABC 1234','Competitor','Confirmed',2500,2500],
 ['Andrea Reyes','0918 302 7741','andrea.reyes@email.com','Legazpi City','Honda Civic Type R','NDE 2048','Competitor','CheckedIn',2500,2500],
 ['Carlo Mendoza','0920 174 6283','carlo.mendoza@email.com','Naga City','Nissan 350Z','VBC 9081','Exhibitor','Pending',1800,0],
-['Sofia Cruz','0917 903 4162','sofia.reyes@email.com','Sorsogon City','Mazda MX-5','ZXC 5572','VIP','Confirmed',5000,2500],
+['Sofia Cruz','0917 903 4162','sofia.cruz@email.com','Sorsogon City','Mazda MX-5','ZXC 5572','VIP','Confirmed',5000,2500],
 ['Gabriel Flores','0998 314 7602','gabriel.flores@email.com','Daraga, Albay','Subaru BRZ','GHT 8813','Exhibitor','CheckedIn',1800,1800],
 ['Isabella Garcia','0919 671 2284','isabella.g@email.com','Pili, Camarines Sur','Mitsubishi Lancer Evo IX','KLM 3190','Competitor','Confirmed',2500,1500],
 ['Nathaniel Ramos','0927 425 1836','nathaniel.r@email.com','Sorsogon City','Ford Mustang GT','FDR 6012','Exhibitor','Pending',1800,0],
