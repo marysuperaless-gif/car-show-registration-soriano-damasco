@@ -1,0 +1,5 @@
+import { ChevronLeft,ChevronRight } from 'lucide-react'
+export default function Pagination({ page,pageSize,total,onPageChange,onPageSizeChange }) {
+ const count=Math.max(1,Math.ceil(total/pageSize)), first=total?(page-1)*pageSize+1:0, last=Math.min(page*pageSize,total)
+ return <footer className="pagination"><p>Showing <strong>{first}–{last}</strong> of <strong>{total}</strong></p><div className="pagination-actions"><label>Rows <select value={pageSize} onChange={e=>onPageSizeChange(Number(e.target.value))}><option value="5">5</option><option value="10">10</option><option value="20">20</option></select></label><nav aria-label="Pagination"><button aria-label="Previous page" disabled={page<=1} onClick={()=>onPageChange(page-1)}><ChevronLeft size={17}/></button>{Array.from({length:count},(_,i)=>i+1).map(n=><button key={n} aria-current={page===n?'page':undefined} className={page===n?'selected':''} onClick={()=>onPageChange(n)}>{n}</button>)}<button aria-label="Next page" disabled={page>=count} onClick={()=>onPageChange(page+1)}><ChevronRight size={17}/></button></nav></div></footer>
+}
